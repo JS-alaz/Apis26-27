@@ -1,2 +1,15 @@
-app_name: Ejemplo1
-version: 1.0
+services: 
+-type: web
+name: apis2627
+runtime: node
+repo: http://github.com/JS-alaz/Apis26-27
+rootDir: Ejemplo1
+
+buildCommand: 'build'
+startCommand: npm start
+
+envVars:
+-key:NODE_ENV
+value: prodcution
+
+
