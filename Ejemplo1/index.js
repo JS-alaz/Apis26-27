@@ -13,5 +13,8 @@ app.use(express.json()); // Este middleware le dice a Express que debe interpret
                         // el cuerpo de las solicitudes en formato JSON.
 app.use(cors());
 
+//servir archivos estaticos  donde e
+app.use(express.static('vista'))
+
 app.use("/producto",rutaProductos);//los endpoints comienzan a partir de /... /productos ..../pedidos..., etc
 app.use("/maquina",rutaMaquina);

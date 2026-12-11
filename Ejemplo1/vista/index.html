@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Máquina</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", init);
+        async function init() {
+            //llamasdas a la api
+            const nombre = await obtenerNombre();
+            mostrarNombre(nombre.nombre);
+            //aca mismo se manipulan los datos de la respuesta
+
+            const metodos = await obtenerMetodosPago()
+            console.log(metodos)
+            mostrarMetodosPago(metodos)
+
+        }
+
+        function mostrarMetodosPago(metodos){
+
+            let container = document.getElementById('metodosPago');
+            let lista = document.createElement('ul')
+            let li = document.createElement('li');
+            li
+            if(!metodos.efectivo){
+                console.log("No");
+            }else{
+                let monedas = metodos.efectivo.monedas_aceptadas;
+                let billetes = metodos.efectivo.billetes_aceptados
+                for(let i=0; i<monedas.length; i++) {
+
+                    lista.innerHTML = `<li>${monedas[i].nombre}</li>`;
+                }
+                container.appendChild(lista);
+            }
+
+        }
+
+        async function obtenerMetodosPago() {
+            const response = await fetch(
+                "https://apis26-27.onrender.com/maquina/mPagos"
+            );
+            return await response.json();
+        }
+
+        //funciones que se llaman en init
+        async function obtenerNombre() {
+            const response = await fetch(
+                "https://apis26-27.onrender.com/maquina/nombre"
+            );
+           return await response.json();
+        }
+
+
+
+        function mostrarNombre(nombre) {
+            document.getElementById("nombre").innerHTML = nombre;
+        }
+    </script>
+</head>
+<body>
+    <h3 id="nombre"></h3>
+    <div id="metodosPago"></div>
+    <div id="productos"></div>
+</body>
+</html>

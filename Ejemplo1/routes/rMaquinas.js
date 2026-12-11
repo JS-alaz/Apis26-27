@@ -8,19 +8,19 @@ const maquina =  require("../Data/ejercicio.json");
 //const {configuracion = {pago, inventario, }, } = maquina
 
 //router.[metodo]('[ruta]', [nombre_funcion]);
-router.get('/nombre', f_nombre);
+router.get('/nombre', f_nombre); //falta
 
 function f_nombre(req, res) {
     res.json({"nombre": maquina.Maquina.Nombre});
 }
 //--------------------------------------------------
-router.get("/inventario", f_inventario)
+router.get("/inventario", f_inventario) //ok
 
 function f_inventario(req, res) {
     res.json({"Inventario": maquina.Maquina.Configuracion.Inventario});
 }
 //--------------------------------------------------
-router.get('/mPagos', f_mPagos);
+router.get('/mPagos', f_mPagos); //ok
 
 function f_mPagos(req, res) {//me queme como recorrer un objeto???
     const pagos = maquina.Maquina.Configuracion.pago;
@@ -39,7 +39,7 @@ function f_mPagos(req, res) {//me queme como recorrer un objeto???
 }
 
 //--------------------------------------
-router.get('/monedas', f_monedas);
+router.get('/monedas', f_monedas); //ok
 
 function f_monedas(req, res) {
     if(maquina.Maquina.Configuracion.pago.efectivo.Habilitado){
@@ -52,7 +52,7 @@ function f_monedas(req, res) {
 
 ///--------------------post
 //agregar un nuevo producto al invetanrio
-router.post('/inventario', f_nuevoProducto)
+router.post('/inventario', f_nuevoProducto)//ok
 
 function f_nuevoProducto(req, res) {//se reciben desde le body
     //en el body llegan el producto en el body como si fuera un parametro
@@ -64,7 +64,7 @@ function f_nuevoProducto(req, res) {//se reciben desde le body
 }
 
 
-router.patch('/pagos/:pago', f_modificarEstado)
+router.patch('/pagos/:pago', f_modificarEstado)//ok
 
 function f_modificarEstado(req, res) {
     let modoPago = req.params.pago
@@ -76,7 +76,7 @@ function f_modificarEstado(req, res) {
 
 
 //delete
-router.delete('/inventario/', f_eliminarProducto)
+router.delete('/inventario', f_eliminarProducto)
 
 function f_eliminarProducto(req, res) {
     let codigo = req.body.codigo
@@ -97,10 +97,12 @@ function f_eliminarProducto(req, res) {
 
 
 //put
-router.put('/inventario', f_actualziar)
+router.put('/inventario', f_actualziar)//
 
 function f_actualziar(req, res) {
-    let obj = req.body   
+    let obj = req.body
+
+    res.send("modificado")
 }
 
 module.exports = router;
