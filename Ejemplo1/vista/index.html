@@ -12,29 +12,75 @@
             //aca mismo se manipulan los datos de la respuesta
 
             const metodos = await obtenerMetodosPago()
-            console.log(metodos)
             mostrarMetodosPago(metodos)
+
+            const {Inventario} = await obteberProductos()
+            mostrarProductos(Inventario)
+
+            console.log(Inventario)
 
         }
 
-        function mostrarMetodosPago(metodos){
+        async function obteberProductos() {
+            let productos = await fetch("https://apis26-27.onrender.com/maquina/inventario");
+            return await productos.json();
+        }
+        function mostrarProductos(productos) {
+            document.getElementById("productos").innerHTML = "<h3>Lista de Productos</h3>";
+            const lista1 = document.createElement("ul");//crea la lista
+            const lista2 = document.createElement("ul");//crea la lista
+            productos.forEach(producto => {
+                const li = document.createElement("li"); //crea un li por cada elemento de la lista
+                if(producto.producto.categoría == "bebidas"){
 
-            let container = document.getElementById('metodosPago');
-            let lista = document.createElement('ul')
-            let li = document.createElement('li');
-            li
-            if(!metodos.efectivo){
-                console.log("No");
-            }else{
-                let monedas = metodos.efectivo.monedas_aceptadas;
-                let billetes = metodos.efectivo.billetes_aceptados
-                for(let i=0; i<monedas.length; i++) {
+                    li.textContent = producto.producto.nombre +"    "+ producto.producto.categoría +"    "+ producto.producto.precio; //se agregar informacion de cada elemento
+                    lista2.appendChild(li);//se agrega el li a la lista
+                }else if(producto.producto.categoría == "snacks"){
 
-                    lista.innerHTML = `<li>${monedas[i].nombre}</li>`;
+                    li.textContent = producto.producto.nombre +"    "+ producto.producto.categoría +"    "+ producto.producto.precio; //se agregar informacion de cada elemento
+                    lista1.appendChild(li);//se agrega el li a la lista
                 }
-                container.appendChild(lista);
-            }
+                console.log(producto.producto.nombre);
+            })
+            document.getElementById("productos").innerHTML += "<h3>Snacks</h3>";
+            document.getElementById("productos").appendChild(lista1);//se agrega la lsita completa al contenedor html
+            document.getElementById("productos").innerHTML += "<h3>Bebidas</h3>";
+            document.getElementById("productos").appendChild(lista2 );//se agrega la lsita completa al contenedor html
+        }
 
+        function mostrarMetodosPago(metodos){
+            console.log(metodos)
+            let ul = "<ul></ul>"
+            let monedas = metodos.efectivo.monedas_aceptadas;
+            let billetes = metodos.efectivo.billetes_aceptados
+            let metodosHtml = document.getElementById("metodosPago")
+
+            if(metodos.efectivo){
+                metodosHtml.innerHTML = "<h4>Monedas</h4>";
+
+              for (let i = 0; i < monedas.length; i++) {
+                  document.getElementById("metodosPago").innerHTML += ul
+                  document.getElementById("metodosPago").innerHTML += `<ul><li>${monedas[i]}</li></ul>`
+              }
+
+                metodosHtml.innerHTML += "<h4>Billetes</h4>";
+                for (let i = 0; i < billetes.length; i++) {
+                    document.getElementById("metodosPago").innerHTML += ul
+                    document.getElementById("metodosPago").innerHTML += `<ul><li>${billetes[i]}</li></ul>`
+                }
+            }else{
+                document.getElementById("metodosPago").innerHTML += "<h4>Efectino inactivo</h4>";
+            }
+            if(metodos.tarjeta){
+                document.getElementById("metodosPago").innerHTML += "<h4>Tarjeta</h4>";
+            }else{
+                document.getElementById("metodosPago").innerHTML += "<h4>Tarjeta Inactivo</h4>";
+            }
+            if(metodos.contactless){
+                metodosHtml.innerHTML += "<h4>Contactless</h4>";
+            }else{
+                document.getElementById("metodosPago").innerHTML += "<h4>Contactless Inactivo</h4>";
+            }
         }
 
         async function obtenerMetodosPago() {
@@ -60,8 +106,12 @@
     </script>
 </head>
 <body>
+
     <h3 id="nombre"></h3>
-    <div id="metodosPago"></div>
+    <div id="metodosPago">
+        <input type="checkbox" id="MPago">
+
+    </div>
     <div id="productos"></div>
 </body>
 </html>

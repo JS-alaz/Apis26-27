@@ -25,7 +25,7 @@ router.get('/mPagos', f_mPagos); //ok
 function f_mPagos(req, res) {//me queme como recorrer un objeto???
     const pagos = maquina.Maquina.Configuracion.pago;
 
-    //console.log(pagos["efectivo"].Habilitado);
+    console.log(pagos);
     let pagosTrue = {}
 
     for(let key in pagos){

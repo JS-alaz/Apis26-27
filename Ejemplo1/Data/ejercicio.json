@@ -24,10 +24,10 @@
           ]
         },
         "tarjeta": {
-          "Habilitado": false
+          "Habilitado": true
         },
         "contactless": {
-          "Habilitado": false
+          "Habilitado": true
         }
       },
       "Inventario": [
