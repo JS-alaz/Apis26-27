@@ -27,7 +27,47 @@
 
                 const {Inventario} = await obteberProductos()
                 mostrarProductos(Inventario)
+
+           document.getElementById("formulario").addEventListener("submit", agregarProducto)
         }
+
+                async function agregarProducto(e) {
+                    e.preventDefault();
+                    let codigo = document.getElementById("codigo").value;
+                    let nombrep = document.getElementById("nombrep").value;
+                    let categoría = document.getElementById("categoría").value;
+                    let stockMin  = document.getElementById("stockactual").value;
+                    let stockMax = document.getElementById("stockmax").value;
+                    let precio = document.getElementById("precio").value;
+
+                    let producto = {
+                        producto:{
+                            codigo: codigo,
+                            nombre: nombrep,
+                            categoría: categoría,
+                            precio: precio,
+                        },
+                        stock_actual: stockMin,
+                        stock_max: stockMax,
+                    }
+                    const res = await fetch("https://apis26-27.onrender.com/maquina/inventario",{
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify(producto),
+                    })
+
+                    const respuesta = await res.json();
+                    // agregar un afila con el nuevo producto; a la tabla de los productos
+                    const lista = document.createElement("ul")
+                    const li = document.createElement("li");
+                    // if (respuesta.status == 200) {
+                        li.textContent = nombrep +"    "+ producto.producto.categoría +"    "+ producto.producto.precio; //se agregar informacion de cada elemento
+                        lista.appendChild(li);//se agrega el li a la lista
+                    // }
+                    document.getElementById("productos").appendChild(lista)
+                }
 
         async function obteberProductos() {
             let productos = await fetch("https://apis26-27.onrender.com/maquina/inventario");
@@ -37,6 +77,7 @@
             document.getElementById("productos").innerHTML = "<h3>Lista de Productos</h3>";
             const lista1 = document.createElement("ul");//crea la lista
             const lista2 = document.createElement("ul");//crea la lista
+            const otros = document.createElement("ul");
             productos.forEach(producto => {
                 const li = document.createElement("li"); //crea un li por cada elemento de la lista
                 if(producto.producto.categoría == "bebidas"){
@@ -47,6 +88,9 @@
 
                     li.textContent = producto.producto.nombre +"    "+ producto.producto.categoría +"    "+ producto.producto.precio; //se agregar informacion de cada elemento
                     lista1.appendChild(li);//se agrega el li a la lista
+                }else{
+                    li.textContent = producto.producto.nombre +"    "+ producto.producto.categoría +"    "+ producto.producto.precio; //se agregar informacion de cada elemento
+                    otros.appendChild(li);
                 }
                 console.log(producto.producto.nombre);
             })
@@ -54,8 +98,9 @@
             document.getElementById("productos").appendChild(lista1);//se agrega la lsita completa al contenedor html
             document.getElementById("productos").innerHTML += "<h3>Bebidas</h3>";
             document.getElementById("productos").appendChild(lista2 );//se agrega la lsita completa al contenedor html
+            document.getElementById("productos").innerHTML += "<h3>Otros</h3>";
+            document.getElementById("productos").appendChild(otros);//se agrega la lsita completa al contenedor html
         }
-
 
         function mostrarMetodos(pagos) {
             if (!pagos.efectivo) {
@@ -170,5 +215,29 @@
         </form>
     </div>
     <div id="productos"></div>
+
+    <section id="AgregarProductos">
+        <form action="#" method="POST" id="formulario">
+            <label for="codigo">Código:
+                <input type="number" name="codigo" id="codigo"/>
+            </label><br>
+            <label for="nombrep">Nombre:
+                <input type="text" name="nombre" id="nombrep"/>
+            </label><br>
+            <label for="precio">Precio:
+                <input type="text" name="preciop" id="precio"/>
+            </label><br>
+            <label for="categoría" >Categoría
+                <input type="text" name="categoría" id="categoría"/>
+            </label><br>
+            <label for="stockactual">Stockactual:
+                <input type="text" name="stockactual" id="stockactual"/>
+            </label><br>
+            <label for="stockmax">Stockmax:
+                <input type="text" name="stockmax" id="stockmax"/>
+            </label><br>
+            <input type="submit" id="btnAgregar" value="Agregar"/>
+        </form>
+    </section>
 </body>
 </html>
