@@ -31,48 +31,49 @@
            document.getElementById("formulario").addEventListener("submit", agregarProducto)
         }
 
-                async function agregarProducto(e) {
-                    e.preventDefault();
-                    let codigo = document.getElementById("codigo").value;
-                    let nombrep = document.getElementById("nombrep").value;
-                    let categoría = document.getElementById("categoría").value;
-                    let stockMin  = document.getElementById("stockactual").value;
-                    let stockMax = document.getElementById("stockmax").value;
-                    let precio = document.getElementById("precio").value;
+        async function agregarProducto(e) {
+            e.preventDefault();
+            let codigo = document.getElementById("codigo").value;
+            let nombrep = document.getElementById("nombrep").value;
+            let categoría = document.getElementById("categoría").value;
+            let stockMin  = document.getElementById("stockactual").value;
+            let stockMax = document.getElementById("stockmax").value;
+            let precio = document.getElementById("precio").value;
 
-                    let producto = {
-                        producto:{
-                            codigo: codigo,
-                            nombre: nombrep,
-                            categoría: categoría,
-                            precio: precio,
-                        },
-                        stock_actual: stockMin,
-                        stock_max: stockMax,
-                    }
-                    const res = await fetch("https://apis26-27.onrender.com/maquina/inventario",{
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify(producto),
-                    })
+            let producto = {
+                producto:{
+                    codigo: codigo,
+                    nombre: nombrep,
+                    categoría: categoría,
+                    precio: precio,
+                },
+                stock_actual: stockMin,
+                stock_max: stockMax,
+            }
+            const res = await fetch("https://apis26-27.onrender.com/maquina/inventario",{
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(producto),
+            })
 
-                    const respuesta = await res.json();
-                    // agregar un afila con el nuevo producto; a la tabla de los productos
-                    const lista = document.createElement("ul")
-                    const li = document.createElement("li");
-                    // if (respuesta.status == 200) {
-                        li.textContent = nombrep +"    "+ producto.producto.categoría +"    "+ producto.producto.precio; //se agregar informacion de cada elemento
-                        lista.appendChild(li);//se agrega el li a la lista
-                    // }
-                    document.getElementById("productos").appendChild(lista)
-                }
+            const respuesta = await res.json();
+            // agregar un afila con el nuevo producto; a la tabla de los productos
+            const lista = document.createElement("ul")
+            const li = document.createElement("li");
+            // if (respuesta.status == 200) {
+                li.textContent = nombrep +"    "+ producto.producto.categoría +"    "+ producto.producto.precio; //se agregar informacion de cada elemento
+                lista.appendChild(li);//se agrega el li a la lista
+            // }
+            document.getElementById("productos").appendChild(lista)
+        }
 
         async function obteberProductos() {
             let productos = await fetch("https://apis26-27.onrender.com/maquina/inventario");
             return await productos.json();
         }
+
         function mostrarProductos(productos) {
             document.getElementById("productos").innerHTML = "<h3>Lista de Productos</h3>";
             const lista1 = document.createElement("ul");//crea la lista

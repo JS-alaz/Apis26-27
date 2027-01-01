@@ -1,0 +1,1 @@
+//const poductos =  require('../Data/ejercicio.json')
